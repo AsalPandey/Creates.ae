@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interior Design Gallery | Creates Design Studio Dubai</title>
+  <meta name="description" content="A curated gallery of residential and commercial interior design projects by CREATES Design Studio, Dubai.">
+  <link rel="icon" href="assets/images/logo/creates-favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .gallery-filters {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding: 8px 20px;
+      border: 1px solid var(--linen);
+      background: transparent;
+      cursor: pointer;
+      transition: color var(--duration-std) var(--ease-out),
+                  border-color var(--duration-std) var(--ease-out),
+                  background var(--duration-std) var(--ease-out);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--off-white);
+      background: var(--deep-charcoal);
+      border-color: var(--deep-charcoal);
+    }
+    .gallery-grid {
+      columns: 3;
+      column-gap: var(--space-sm);
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: var(--space-sm);
+      overflow: hidden;
+      display: block;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform var(--duration-slow) var(--ease-out);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    .gallery-item__caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 14px;
+      background: linear-gradient(to top, rgba(13,13,13,0.7), transparent);
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--warm-taupe);
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transition: opacity var(--duration-std) var(--ease-out);
+    }
+    .gallery-item:hover .gallery-item__caption {
+      opacity: 1;
+    }
+    @media (max-width: 1024px) {
+      .gallery-grid { columns: 2; }
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { columns: 1; }
+    }
+    .walkthrough-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+    .walkthrough-embed {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .walkthrough-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .walkthrough-label {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--warm-taupe);
+      margin-top: 10px;
+    }
+    @media (max-width: 768px) {
+      .walkthrough-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav nav--transparent" id="main-nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="CREATES Design Studio — Home">
+        <img src="assets/images/logo/creates-wordmark-white.png" alt="CREATES Design Studio" class="nav__logo-image" data-logo-dark="assets/images/logo/creates-wordmark-white.png" data-logo-light="assets/images/logo/creates-wordmark-black.png">
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="design-direction.html" class="nav__link">Design Direction</a></li>
+        <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+        <li><a href="services.html" class="nav__link">Services</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__overlay" id="nav-overlay"></div>
+  <nav class="nav__mobile" id="nav-mobile" aria-label="Mobile navigation">
+    <ul class="nav__mobile-links" role="list">
+      <li><a href="index.html" class="nav__mobile-link">Home</a></li>
+      <li><a href="about.html" class="nav__mobile-link">About</a></li>
+      <li><a href="design-direction.html" class="nav__mobile-link">Design Direction</a></li>
+      <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
+      <li><a href="services.html" class="nav__mobile-link">Services</a></li>
+      <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="hero hero--page hero--page-intro" id="hero">
+      <img class="hero__bg" src="assets/images/marina/dining-1.png" alt="" aria-hidden="true">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <div class="container">
+          <span class="hero__label reveal">Projects &amp; Concepts</span>
+          <h1 class="hero__heading reveal"><span class="gold">Gallery</span></h1>
+          <p class="hero__sub reveal reveal--slow">A curated mix of executed apartment work and concept directions from the studio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IMAGE GRID -->
+    <section class="section section--light" id="gallery-grid">
+      <div class="container">
+        <div class="gallery-filters reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="apartment">Apartments</button>
+          <button class="filter-btn" data-filter="villa">Villas</button>
+          <button class="filter-btn" data-filter="landscaping">Landscaping</button>
+          <button class="filter-btn" data-filter="concept">Concepts</button>
+        </div>
+        <div class="gallery-grid">
+
+          <!-- Marina Blakely Tower — Apartment -->
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/living-1.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Living Room">
+            <img src="assets/images/marina/living-1.png" alt="Marina Blakely Tower — Living Room" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/living-2.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Living Room 2">
+            <img src="assets/images/marina/living-2.png" alt="Marina Blakely Tower — Living Room 2" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/kitchen-1.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Kitchen">
+            <img src="assets/images/marina/kitchen-1.png" alt="Marina Blakely Tower — Kitchen" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/dining-1.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Dining">
+            <img src="assets/images/marina/dining-1.png" alt="Marina Blakely Tower — Dining" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/dining-2.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Dining 2">
+            <img src="assets/images/marina/dining-2.png" alt="Marina Blakely Tower — Dining 2" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/mbr-1.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Master Bedroom">
+            <img src="assets/images/marina/mbr-1.png" alt="Marina Blakely Tower — Master Bedroom" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/mbr-2.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Master Bedroom 2">
+            <img src="assets/images/marina/mbr-2.png" alt="Marina Blakely Tower — Master Bedroom 2" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/entrance-1.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Entrance">
+            <img src="assets/images/marina/entrance-1.png" alt="Marina Blakely Tower — Entrance" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="apartment"
+             href="assets/images/marina/powder.png"
+             data-gallery="gallery" data-description="Marina Blakely Tower — Powder Room">
+            <img src="assets/images/marina/powder.png" alt="Marina Blakely Tower — Powder Room" loading="lazy">
+            <span class="gallery-item__caption">Marina Blakely Tower</span>
+          </a>
+
+          <!-- Modern Classical — Concept -->
+          <a class="gallery-item glightbox reveal" data-category="concept"
+             href="assets/images/modern-classical/living.png"
+             data-gallery="gallery" data-description="Modern Classical — Concept Living Room">
+            <img src="assets/images/modern-classical/living.png" alt="Modern Classical — Concept Living Room" loading="lazy">
+            <span class="gallery-item__caption">Modern Classical Concept</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="concept"
+             href="assets/images/modern-classical/dining-1.png"
+             data-gallery="gallery" data-description="Modern Classical — Concept Dining">
+            <img src="assets/images/modern-classical/dining-1.png" alt="Modern Classical — Concept Dining" loading="lazy">
+            <span class="gallery-item__caption">Modern Classical Concept</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="concept"
+             href="assets/images/modern-classical/tv.png"
+             data-gallery="gallery" data-description="Modern Classical — Concept TV Wall">
+            <img src="assets/images/modern-classical/tv.png" alt="Modern Classical — Concept TV Wall" loading="lazy">
+            <span class="gallery-item__caption">Modern Classical Concept</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="concept"
+             href="assets/images/modern-classical/focus.png"
+             data-gallery="gallery" data-description="Modern Classical — Concept Feature Detail">
+            <img src="assets/images/modern-classical/focus.png" alt="Modern Classical — Concept Feature Detail" loading="lazy">
+            <span class="gallery-item__caption">Modern Classical Concept</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="concept"
+             href="assets/images/modern-classical/coffee-table.png"
+             data-gallery="gallery" data-description="Modern Classical — Concept Coffee Table Detail">
+            <img src="assets/images/modern-classical/coffee-table.png" alt="Modern Classical — Concept Coffee Table Detail" loading="lazy">
+            <span class="gallery-item__caption">Modern Classical Concept</span>
+          </a>
+
+          <!-- Villas -->
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/alvorada/living-room.png"
+             data-gallery="gallery" data-description="Alvorada 36 — Living Room">
+            <img src="assets/images/villas/alvorada/living-room.png" alt="Alvorada 36 — Living Room" loading="lazy">
+            <span class="gallery-item__caption">Alvorada 36</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/alvorada/walk-in-closet.png"
+             data-gallery="gallery" data-description="Alvorada 36 — Walk-in Closet">
+            <img src="assets/images/villas/alvorada/walk-in-closet.png" alt="Alvorada 36 — Walk-in Closet" loading="lazy">
+            <span class="gallery-item__caption">Alvorada 36</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/aseel/outdoor-lounge.png"
+             data-gallery="gallery" data-description="Aseel 10 — Outdoor Kitchen Lounge">
+            <img src="assets/images/villas/aseel/outdoor-lounge.png" alt="Aseel 10 — Outdoor Kitchen Lounge" loading="lazy">
+            <span class="gallery-item__caption">Aseel 10</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/aseel/dressing-room.png"
+             data-gallery="gallery" data-description="Aseel 10 — Dressing Room">
+            <img src="assets/images/villas/aseel/dressing-room.png" alt="Aseel 10 — Dressing Room" loading="lazy">
+            <span class="gallery-item__caption">Aseel 10</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/al-reem/bedroom.png"
+             data-gallery="gallery" data-description="Al Reem — Bedroom">
+            <img src="assets/images/villas/al-reem/bedroom.png" alt="Al Reem — Bedroom" loading="lazy">
+            <span class="gallery-item__caption">Al Reem</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="villa"
+             href="assets/images/villas/al-reem/poolside-lounge.png"
+             data-gallery="gallery" data-description="Aseel 10 — Pergola Lounge">
+            <img src="assets/images/villas/al-reem/poolside-lounge.png" alt="Aseel 10 — Pergola Lounge" loading="lazy">
+            <span class="gallery-item__caption">Aseel 10</span>
+          </a>
+
+          <!-- Landscaping -->
+          <a class="gallery-item glightbox reveal" data-category="landscaping"
+             href="assets/images/landscaping/damac/entry-garden.png"
+             data-gallery="gallery" data-description="Damac Hills Landscape — Entry Garden">
+            <img src="assets/images/landscaping/damac/entry-garden.png" alt="Damac Hills Landscape — Entry Garden" loading="lazy">
+            <span class="gallery-item__caption">Damac Hills Landscape</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="landscaping"
+             href="assets/images/landscaping/damac/walkway-court.png"
+             data-gallery="gallery" data-description="Damac Hills Landscape — Walkway Court">
+            <img src="assets/images/landscaping/damac/walkway-court.png" alt="Damac Hills Landscape — Walkway Court" loading="lazy">
+            <span class="gallery-item__caption">Damac Hills Landscape</span>
+          </a>
+
+          <a class="gallery-item glightbox reveal" data-category="landscaping"
+             href="assets/images/landscaping/damac/courtyard-lawn.png"
+             data-gallery="gallery" data-description="Damac Hills Landscape — Courtyard Lawn">
+            <img src="assets/images/landscaping/damac/courtyard-lawn.png" alt="Damac Hills Landscape — Courtyard Lawn" loading="lazy">
+            <span class="gallery-item__caption">Damac Hills Landscape</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WALKTHROUGHS -->
+    <section class="section section--linen" id="walkthroughs">
+      <div class="container">
+        <div class="section-header">
+          <span class="label reveal">Video</span>
+          <h2 class="reveal">Walkthroughs</h2>
+          <p class="reveal">Full project walkthroughs of completed interiors.</p>
+        </div>
+        <div class="walkthrough-grid" style="margin-top:var(--space-lg);">
+          <div class="reveal">
+            <div class="walkthrough-embed">
+              <iframe src="https://www.youtube.com/embed/QETxXlJYsNU?start=10&rel=0" title="CREATES Design Studio — Project Walkthrough 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p class="walkthrough-label">Project Walkthrough 01</p>
+          </div>
+          <div class="reveal">
+            <div class="walkthrough-embed">
+              <iframe src="https://www.youtube.com/embed/RwAshjI0e4s?rel=0" title="CREATES Design Studio — Project Walkthrough 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p class="walkthrough-label">Project Walkthrough 02</p>
+          </div>
+          <div class="reveal">
+            <div class="walkthrough-embed">
+              <iframe src="https://www.youtube.com/embed/XhSAiDvDTGI?rel=0" title="CREATES Design Studio — Project Walkthrough 03" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p class="walkthrough-label">Project Walkthrough 03</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--dark" style="padding-block:var(--space-lg);">
+      <div class="container" style="text-align:center;">
+        <h2 class="reveal" style="color:var(--off-white);margin-bottom:var(--space-md);">See your space like this.</h2>
+        <p class="reveal" style="color:var(--warm-taupe);margin-bottom:var(--space-lg);max-width:440px;margin-inline:auto;">Every project begins with a conversation. Tell us about your space and we will show you what is possible.</p>
+        <a href="contact.html" class="btn btn--outline reveal">Start a Conversation</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <span>
+              <span class="footer__logo-text">creates</span>
+              <span class="footer__logo-sub">Design Studio</span>
+            </span>
+          </div>
+          <p class="footer__tagline">Where atmosphere finds its form.</p>
+          <p class="footer__desc">A full-service interior design studio based in Dubai. Residential, commercial, and hospitality — from spatial concept to furnished handover.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Quick Links</p>
+          <ul class="footer__links" role="list">
+            <li><a href="index.html" class="footer__link">Home</a></li>
+            <li><a href="services.html#interior-design" class="footer__link">Interior Design Services</a></li>
+            <li><a href="services.html#soft-furnishing" class="footer__link">Soft Furnishing &amp; Holiday Homes</a></li>
+            <li><a href="services.html#bespoke-furnishing" class="footer__link">Bespoke Furnishing</a></li>
+            <li><a href="services.html#renovation-guidance" class="footer__link">Renovation Guidance</a></li>
+            <li><a href="contact.html" class="footer__link">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <p class="footer__col-title">Contact</p>
+          <p class="footer__contact-item"><a href="mailto:Info@creates.ae">Info@creates.ae</a></p>
+          <p class="footer__contact-item">Monday–Friday<br>9:00–18:00</p>
+          <p class="footer__contact-item">Dubai, UAE</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 CREATES Design Studio</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/creates.design.studio" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://youtube.com/@creates.design.studio" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
